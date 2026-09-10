@@ -28,6 +28,35 @@ const getMediaUrl = (media: unknown): string | null => {
   return null
 }
 
+const SITE_HOSTS = new Set(['www.gcfactory.com', 'gcfactory.com', 'gcf-refresh-2026.vercel.app'])
+
+/**
+ * Turn leftover absolute site URLs into same-origin paths so POV links stay
+ * on gcfactory.com even if a CMS row still stores a vercel.app / apex URL.
+ */
+export const normalizePOVLink = (link?: string | null): string | null => {
+  const trimmed = link?.trim()
+  if (!trimmed) return null
+  if (trimmed.startsWith('/')) return trimmed
+
+  try {
+    const url = new URL(trimmed)
+    if (SITE_HOSTS.has(url.hostname)) {
+      let pathname = url.pathname
+      try {
+        pathname = decodeURIComponent(url.pathname)
+      } catch {
+        // Keep the encoded path if it isn't valid URI encoding.
+      }
+      return `${pathname}${url.search}` || '/'
+    }
+  } catch {
+    // Not an absolute URL — keep as-is.
+  }
+
+  return trimmed
+}
+
 /**
  * Resolves a POV listing row from a linked Post (preferred) or legacy manual fields.
  */
@@ -50,6 +79,6 @@ export const resolvePOVArticle = (item: POVArticleItem): ResolvedPOVArticle | nu
     title: item.title,
     logoUrl: getMediaUrl(item.logo),
     description: item.description?.trim() || null,
-    link: item.link?.trim() || null,
+    link: normalizePOVLink(item.link),
   }
 }

@@ -100,6 +100,15 @@ const nextConfig = {
   },
   reactStrictMode: true,
   redirects,
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'gcf-refresh-2026.vercel.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ]
+  },
 }
 
 // devBundleServerPackages: true bundles server packages in dev to avoid duplicate modules
