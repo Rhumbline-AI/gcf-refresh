@@ -16,6 +16,22 @@ export const Header: GlobalConfig = {
         link({
           appearances: false,
         }),
+        {
+          name: 'subItems',
+          type: 'array',
+          label: 'Dropdown Links',
+          maxRows: 6,
+          admin: {
+            initCollapsed: true,
+            description:
+              'Optional. Links shown in a dropdown under this item on desktop, and beneath it in the mobile menu.',
+          },
+          fields: [
+            link({
+              appearances: false,
+            }),
+          ],
+        },
       ],
       maxRows: 10,
       admin: {

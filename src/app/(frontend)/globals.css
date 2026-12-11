@@ -323,3 +323,19 @@ html[data-theme='light'] {
   }
 }
 
+/* A blue block that ends the page carries its blue through the article's bottom
+   padding (pb-56 / md:pb-52) so the footer tear's transparent shadow always sits
+   on blue instead of the white padding. */
+article > :is(.block-capabilities, .block-blueStatement):last-child {
+  background-color: #307fe2;
+  margin-bottom: -14rem;
+  padding-bottom: 14rem;
+}
+
+@media (min-width: 768px) {
+  article > :is(.block-capabilities, .block-blueStatement):last-child {
+    margin-bottom: -13rem;
+    padding-bottom: 13rem;
+  }
+}
+

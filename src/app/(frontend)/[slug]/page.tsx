@@ -72,6 +72,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   const { hero, layout } = page
   const isHome = decodedSlug === 'home'
   const isWork = decodedSlug === 'work'
+  const hasDotMatrixBg = isWork || decodedSlug === 'team'
 
   // Pages whose article wrapper should carry a background color so it bleeds
   // up behind the footer's torn-paper shadow (no white gap before the footer).
@@ -89,7 +90,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   return (
     <article
-      className={`${isFullBleed ? 'pb-0 min-h-full' : 'pb-56 md:pb-52'} page-${decodedSlug} ${isWork ? 'dot-matrix-bg' : ''}`}
+      className={`${isFullBleed ? 'pb-0 min-h-full' : 'pb-56 md:pb-52'} page-${decodedSlug} ${hasDotMatrixBg ? 'dot-matrix-bg' : ''}`}
       style={pageBg ? { backgroundColor: pageBg } : isFullBleed ? { backgroundColor: '#000000' } : undefined}
     >
       <PageClient />

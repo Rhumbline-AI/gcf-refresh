@@ -70,6 +70,7 @@ export interface Config {
     pages: Page;
     posts: Post;
     projects: Project;
+    'team-members': TeamMember;
     media: Media;
     categories: Category;
     users: User;
@@ -93,6 +94,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -350,6 +352,20 @@ export interface Page {
         id?: string | null;
         blockName?: string | null;
         blockType: 'povArticles';
+      }
+    | {
+        title?: string | null;
+        /**
+         * Select team members in the order they should appear. Drag to reorder. Edit names, titles, photos, and bios under Team Members.
+         */
+        members?: (number | TeamMember)[] | null;
+        /**
+         * Which side the first person’s photo sits on. Rows alternate from there.
+         */
+        firstPhotoSide?: ('left' | 'right') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'teamBios';
       }
     | {
         title?: string | null;
@@ -1016,6 +1032,41 @@ export interface FormBlock {
   blockType: 'formBlock';
 }
 /**
+ * People shown on the Team page. Add them to the page (and set their order) in the Team Bios block.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  /**
+   * e.g. "Founder & Chief Strategy Officer"
+   */
+  jobTitle?: string | null;
+  /**
+   * Square headshot, at least 1200×1200. Transparent PNG cutouts let the blue circle show behind the person.
+   */
+  photo?: (number | null) | Media;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
@@ -1341,6 +1392,10 @@ export interface PayloadLockedDocument {
         value: number | Project;
       } | null)
     | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1560,6 +1615,15 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        teamBios?:
+          | T
+          | {
+              title?: T;
+              members?: T;
+              firstPhotoSide?: T;
+              id?: T;
+              blockName?: T;
+            };
         work?:
           | T
           | {
@@ -1775,6 +1839,18 @@ export interface ProjectsSelect<T extends boolean = true> {
         id?: T;
       };
   caseStudyContent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members_select".
+ */
+export interface TeamMembersSelect<T extends boolean = true> {
+  name?: T;
+  jobTitle?: T;
+  photo?: T;
+  bio?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2213,6 +2289,29 @@ export interface Header {
           url?: string | null;
           label: string;
         };
+        /**
+         * Optional. Links shown in a dropdown under this item on desktop, and beneath it in the mobile menu.
+         */
+        subItems?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: number | Post;
+                    } | null);
+                url?: string | null;
+                label: string;
+              };
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -2264,6 +2363,20 @@ export interface HeaderSelect<T extends boolean = true> {
               reference?: T;
               url?: T;
               label?: T;
+            };
+        subItems?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                  };
+              id?: T;
             };
         id?: T;
       };

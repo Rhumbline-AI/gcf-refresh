@@ -18,6 +18,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Projects } from './collections/Projects'
+import { TeamMembers } from './collections/TeamMembers'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -120,7 +121,7 @@ export default buildConfig({
     },
     push: process.env.PAYLOAD_DB_PUSH === 'true',
   }),
-  collections: [Pages, Posts, Projects, Media, Categories, Users],
+  collections: [Pages, Posts, Projects, TeamMembers, Media, Categories, Users],
   cors: allowedOrigins,
   csrf: allowedOrigins,
   globals: [Header, Footer],

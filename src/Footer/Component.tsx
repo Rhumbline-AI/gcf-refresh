@@ -5,6 +5,7 @@ import Image from 'next/image'
 
 import type { Footer } from '@/payload-types'
 
+import { CMSLink } from '@/components/Link'
 import bbbLockup from '@/images/bbb-rating-lockup.png'
 import footerWhite from '@/images/footer-white.png'
 import { BackToTop } from './BackToTop'
@@ -50,7 +51,7 @@ export async function Footer() {
       <div
         className="container relative z-10"
       >
-          <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="flex gap-4">
               <Link
                 href={SOCIAL_LINKS.instagram}
@@ -87,6 +88,19 @@ export async function Footer() {
               </Link>
             </div>
             <div className="flex flex-col items-center gap-3">
+              {navItems.length > 0 && (
+                <nav className="flex items-center gap-6" aria-label="Footer">
+                  {navItems.map(({ link }, i) => (
+                    <CMSLink
+                      key={i}
+                      {...link}
+                      appearance="link"
+                      className="text-sm text-foreground/60 font-medium uppercase tracking-wide no-underline hover:no-underline hover:text-primary focus:no-underline transition-colors h-auto p-0"
+                      style={{ fontFamily: 'var(--font-inter)' }}
+                    />
+                  ))}
+                </nav>
+              )}
               <Link
                 href={BBB_PROFILE_URL}
                 target="_blank"
