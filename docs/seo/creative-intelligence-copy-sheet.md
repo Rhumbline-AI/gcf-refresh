@@ -1,6 +1,8 @@
-# GCF — Creative Intelligence copy sheet (for approval)
+# GCF — SEO copy sheet (for approval)
 
-Draft: Dec 14, 2026. Everything below is copy that search engines, social shares, and AI assistants read. Most of it is not visible on the page itself. Edit any line directly, then mark the decision boxes at the end.
+Draft: Dec 14, 2026 (revised). Everything below is copy that search engines, social shares, and AI assistants read. Most of it is not visible on the page itself. Edit any line directly, then mark the decision boxes at the end.
+
+**Positioning approach:** "Creative, strategy and production agency" stays the primary descriptor, because it's what people search for. "Creative Intelligence" replaces "Growth Fuel" only where Growth Fuel appeared (section 5). The old fuel-themed "combustible ideas" tagline in the default description is retired.
 
 - **Titles:** aim for 60 characters or fewer (Google truncates beyond about 60). `| GCF` is added automatically where shown.
 - **Descriptions:** aim for 155 characters or fewer.
@@ -12,16 +14,15 @@ Draft: Dec 14, 2026. Everything below is copy that search engines, social shares
 
 | Item | Current | Proposed |
 | --- | --- | --- |
-| Positioning line | We engineer combustible ideas. | Creative intelligence, embedded with your teams. |
-| Default title (any page without its own) | GCF \| Creative, Strategy and Production Agency | Greatest Common Factory (GCF) \| Creative Intelligence |
-| Default description | We engineer combustible ideas. GCF identifies energy sources, blind spots, and acceleration points to fuel undeniable brand growth. | GCF is a creative intelligence company. Senior strategists and creatives embed with your teams to find the one thing that changes everything and scale it. |
+| Default title (any page without its own) | GCF \| Creative, Strategy and Production Agency | No change |
+| Default description | We engineer combustible ideas. GCF identifies energy sources, blind spots, and acceleration points to fuel undeniable brand growth. | GCF is a creative, strategy and production agency. Senior talent embeds with your teams to find the one thing that changes everything and scale it. |
 | Share-image alt text | GCF — We engineer combustible ideas | Greatest Common Factory (GCF) logo |
 
 The share image itself (`og-image.jpg`) is the logo only, so it needs no change.
 
 ### AI summary (llms.txt and Organization schema)
 
-> GCF (Greatest Common Factory) is an independent creative intelligence company based in Austin, Texas. Instead of working as an agency of record, GCF embeds senior strategists, creatives, and producers directly with in-house teams. It combines brand strategy, creative, and AI-native production (GCF Afterburn.AI) to find the one thing that changes everything for a brand, then scale it across channels. Engagements typically start with Brand Therapy, a [GROWTH FUEL UP RENAME], or a Creative Sprint. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.
+> GCF (Greatest Common Factory) is an independent creative, strategy and production agency based in Austin, Texas. Instead of working as an agency of record, GCF embeds senior strategists, creatives, and producers directly with in-house teams. It combines brand strategy, creative, and AI-native production (GCF Afterburn.AI) to find the one thing that changes everything for a brand, then scale it across channels. Engagements typically start with Brand Therapy, a [GROWTH FUEL UP RENAME], or a Creative Sprint. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.
 
 ---
 
@@ -29,10 +30,10 @@ The share image itself (`og-image.jpg`) is the logo only, so it needs no change.
 
 | Page | Meta title | Meta description |
 | --- | --- | --- |
-| Home `/` | Greatest Common Factory (GCF) \| Creative Intelligence | GCF is a creative intelligence company. Senior strategists and creatives embed with your teams to find the one thing that changes everything and scale it. |
+| Home `/` | GCF \| Creative, Strategy and Production Agency | GCF is a creative, strategy and production agency. Senior talent embeds with your teams to find the one thing that changes everything and scale it. |
 | About `/about` | About GCF \| Less Process, More Power | Senior leaders from the world's largest agency networks, working as one team with yours. Fewer layers, faster execution, and stronger business results. |
-| Work `/work` | Case Studies: Nike, USAA, Tecovas & More \| GCF | Creative intelligence with receipts: a 97% occupancy turnaround for The Venetian, a 24-hour Tecovas sellout, and 45% higher email clicks for USAA. |
-| Point of View `/pov` | Point of View: Creative, AI & Brand Growth \| GCF | Essays, press, and perspective from GCF leadership on creative intelligence, AI-native production, in-house agencies, and brand building with less process. |
+| Work `/work` | Case Studies: Nike, USAA, Tecovas & More \| GCF | Case studies with receipts: a 97% occupancy turnaround for The Venetian, a 24-hour Tecovas sellout, and 45% higher email clicks for USAA. |
+| Point of View `/pov` | Point of View: Creative, AI & Brand Growth \| GCF | Essays, press, and perspective from GCF leadership on creative, strategy, AI-native production, in-house agencies, and brand building with less process. |
 | FAQs `/faq` | FAQs: How GCF Works, Prices & Uses AI | Who does the work, how GCF uses AI and Afterburn.AI, how engagements start, how we price projects, and when we are (and aren't) the right fit. |
 | Contact `/contact` | Contact GCF \| Bring Us Inside | If your team is moving slower than your ambition, let's talk. Tell us what you're up against and we'll show you how GCF can help. |
 | Team `/team` (stays unpublished until bios land) | Leadership Team \| GCF | Meet the senior leaders behind Greatest Common Factory: the people in your working sessions shaping strategy, creative, and production. |
@@ -115,7 +116,7 @@ The Courtney press articles themselves also say "growth fuel company". They are 
 
 ## Decisions needed
 
-- [ ] **Approve the positioning line and the default title and description** (section 1), or send edits.
+- [ ] **Approve the new default description** (section 1). It replaces the fuel-themed "combustible ideas" line, or send edits.
 - [ ] **Decision A: new name for "Growth Fuel Ups."** It sits beside Brand Therapy and Creative Sprints:
   - [ ] Intelligence Sessions *(recommended: ties directly to the new positioning)*
   - [ ] Clarity Sessions
