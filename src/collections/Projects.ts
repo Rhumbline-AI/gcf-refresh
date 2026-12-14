@@ -140,16 +140,16 @@ export const Projects: CollectionConfig = {
             {
               name: 'growthFuelHeading',
               type: 'text',
-              label: 'Growth Fuel Section Title',
-              defaultValue: 'Growth Fuel',
+              label: 'Execution Section Title',
+              defaultValue: 'Execution',
               admin: {
-                description: 'Heading shown above the growth fuel copy. Defaults to "Growth Fuel".',
+                description: 'Heading shown above the execution copy. Defaults to "Execution".',
               },
             },
             {
               name: 'growthFuel',
               type: 'textarea',
-              label: 'Growth Fuel',
+              label: 'Execution',
             },
             {
               name: 'results',

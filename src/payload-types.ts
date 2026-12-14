@@ -1120,7 +1120,7 @@ export interface Project {
   sparkHeading?: string | null;
   spark?: string | null;
   /**
-   * Heading shown above the growth fuel copy. Defaults to "Growth Fuel".
+   * Heading shown above the execution copy. Defaults to "Execution".
    */
   growthFuelHeading?: string | null;
   growthFuel?: string | null;

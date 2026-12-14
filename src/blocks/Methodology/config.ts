@@ -27,13 +27,13 @@ export const Methodology: Block = {
       name: 'subtitle',
       type: 'text',
       label: 'Subtitle',
-      defaultValue: 'We engineer combustible ideas.',
     },
     {
       name: 'definition',
       type: 'textarea',
       label: 'Definition Text',
-      defaultValue: 'Combustible idea (n.): An idea charged with enough energy, relevance, and emotional spark to spread rapidly.',
+      defaultValue:
+        'We sit with your teams, learn your business, and solve problems alongside the people closest to them to identify:',
     },
     {
       name: 'items',
