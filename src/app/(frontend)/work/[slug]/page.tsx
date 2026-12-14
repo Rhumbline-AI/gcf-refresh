@@ -7,6 +7,8 @@ import React, { cache } from 'react'
 
 import { CaseStudy } from '@/components/CaseStudy'
 import { generateProjectMeta } from '@/utilities/generateMeta'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbNode, caseStudyNode, graph, webPageNode } from '@/utilities/structuredData'
 import PageClient from './page.client'
 import { unstable_cache } from 'next/cache'
 import { cacheTags } from '@/utilities/cacheTags'
@@ -43,9 +45,26 @@ export default async function WorkProjectPage({ params: paramsPromise }: Args) {
     return <div className="container py-24">Project not found.</div>
   }
 
+  const path = `/work/${decodedSlug}`
+  const meta = generateProjectMeta({ project, path })
+  const name = project.campaignTitle
+    ? `${project.campaignTitle} — ${project.clientName || project.title}`
+    : project.clientName || project.title
+  const description = typeof meta.description === 'string' ? meta.description : ''
+
   return (
     <article className="pb-24" style={{ backgroundColor: '#f5f0eb' }}>
       <PageClient />
+      <JsonLd
+        data={graph(
+          webPageNode({ path, name, description, hasBreadcrumb: true }),
+          breadcrumbNode(path, [
+            { name: 'Work', path: '/work' },
+            { name, path },
+          ]),
+          caseStudyNode(project, path, description),
+        )}
+      />
       <CaseStudy project={project} />
     </article>
   )

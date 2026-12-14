@@ -13,6 +13,7 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { PageJsonLd } from '@/components/JsonLd/PageJsonLd'
 import { HomePageLivePreview } from './HomePageLivePreview'
 import { unstable_cache } from 'next/cache'
 import { cacheTags } from '@/utilities/cacheTags'
@@ -94,6 +95,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       style={pageBg ? { backgroundColor: pageBg } : isFullBleed ? { backgroundColor: '#000000' } : undefined}
     >
       <PageClient />
+      <PageJsonLd page={page} />
       <PayloadRedirects disableNotFound url={url} />
       {draft && <LivePreviewListener />}
 

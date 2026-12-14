@@ -6,7 +6,6 @@ import { cacheTags } from '../../utilities/cacheTags'
 // Project content surfaces in several places, so a single edit may need to
 // invalidate multiple statically-generated routes:
 //   • /work/[slug]       — the case study page itself
-//   • /projects/[slug]   — legacy alias still rendered at build time
 //   • /work              — the work index (orb list of projects)
 //   • /                  — the home page (work blocks reference projects)
 //
@@ -23,7 +22,6 @@ const revalidateAllProjectPaths = async (doc: Project, previousDoc?: Partial<Pro
 
   for (const slug of slugsToRevalidate) {
     revalidatePath(`/work/${slug}`)
-    revalidatePath(`/projects/${slug}`)
     revalidateTag(cacheTags.docBySlug('projects', slug))
   }
 

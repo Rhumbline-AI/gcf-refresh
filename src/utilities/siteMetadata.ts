@@ -6,6 +6,10 @@ export const SITE_DEFAULT_TITLE = 'GCF | Creative, Strategy and Production Agenc
 export const SITE_DESCRIPTION =
   'We engineer combustible ideas. GCF identifies energy sources, blind spots, and acceleration points to fuel undeniable brand growth.'
 
+/** Plain-language overview for llms.txt: who GCF is, what it does, who it serves. */
+export const LLMS_SUMMARY =
+  'GCF (Greatest Common Factory) is an independent creative, strategy, and production agency based in Austin, Texas. Instead of the traditional agency-of-record model, GCF embeds senior talent directly with client teams through Brand Therapy, Creative Sprints, and leadership sessions. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.'
+
 /** Default social share image — 1200×628, served from /public/og-image.jpg */
 export const SITE_OG_IMAGE = {
   url: '/og-image.jpg',
@@ -28,13 +32,17 @@ export function getPagePath(slug?: string | string[] | null): string {
 }
 
 /**
- * Returns the page title verbatim from the CMS SEO field (falling back to the
- * site default when empty). We intentionally do NOT auto-append "| GCF" here:
- * editors fill in the full SEO title in Payload, so what they type is exactly
- * what renders. Auto-appending (combined with the old root title template) was
- * producing doubled/tripled "| GCF | GCF" suffixes.
+ * Returns the page title verbatim from the CMS SEO field, then the given
+ * fallback, then the site default. The CMS value is never auto-suffixed:
+ * editors type the full SEO title, so what they type is exactly what renders.
  */
-export function formatPageTitle(title?: string | null): string {
+export function formatPageTitle(title?: string | null, fallback?: string | null): string {
+  return title?.trim() || fallback?.trim() || SITE_DEFAULT_TITLE
+}
+
+/** "Why We Killed the Account Manager" -> "Why We Killed the Account Manager | GCF" */
+export function withBrand(title?: string | null): string | null {
   const trimmed = title?.trim()
-  return trimmed || SITE_DEFAULT_TITLE
+  if (!trimmed) return null
+  return /\bGCF\b/.test(trimmed) ? trimmed : `${trimmed} | ${SITE_SHORT_NAME}`
 }

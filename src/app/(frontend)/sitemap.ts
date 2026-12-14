@@ -1,49 +1,40 @@
 import type { MetadataRoute } from 'next'
-import { getPayload } from 'payload'
-import configPromise from '@payload-config'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getSiteIndex } from '@/utilities/getSiteIndex'
+
+export const revalidate = 3600
+
+// Next writes <loc> verbatim, so URLs must be percent-encoded and XML-escaped here.
+const toLoc = (siteUrl: string, path: string) =>
+  `${siteUrl}${encodeURI(path)}`
+    .replace(/&/g, '&amp;')
+    .replace(/'/g, '&apos;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const payload = await getPayload({ config: configPromise })
   const siteUrl = getServerSideURL()
+  const { pages, posts, projects } = await getSiteIndex()
 
-  const pages = await payload.find({
-    collection: 'pages',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-  })
-
-  const projects = await payload.find({
-    collection: 'projects',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-  })
-
-  const pageEntries: MetadataRoute.Sitemap = pages.docs.map((page) => ({
-    url: `${siteUrl}${page.slug === 'home' ? '' : `/${page.slug}`}`,
-    lastModified: page.updatedAt,
-    changeFrequency: page.slug === 'home' ? 'weekly' : 'monthly',
-    priority: page.slug === 'home' ? 1.0 : 0.8,
-  }))
-
-  const projectEntries: MetadataRoute.Sitemap = projects.docs.map((project) => ({
-    url: `${siteUrl}/projects/${project.slug}`,
-    lastModified: project.updatedAt,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  return [...pageEntries, ...projectEntries]
+  return [
+    ...pages.map((page) => ({
+      url: toLoc(siteUrl, page.path),
+      lastModified: page.updatedAt,
+      changeFrequency: page.path === '/' ? ('weekly' as const) : ('monthly' as const),
+      priority: page.path === '/' ? 1.0 : 0.8,
+    })),
+    ...posts.map((post) => ({
+      url: toLoc(siteUrl, post.path),
+      lastModified: post.updatedAt,
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+    })),
+    ...projects.map((project) => ({
+      url: toLoc(siteUrl, project.path),
+      lastModified: project.updatedAt,
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    })),
+  ]
 }

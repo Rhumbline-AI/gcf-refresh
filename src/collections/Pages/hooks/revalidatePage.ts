@@ -16,7 +16,6 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = async ({
       payload.logger.info(`Revalidating page at path: ${path}`)
 
       revalidatePath(path)
-      revalidateTag('pages-sitemap')
       revalidateTag(cacheTags.collection('pages'))
       if (doc.slug) revalidateTag(cacheTags.docBySlug('pages', doc.slug))
     }
@@ -28,7 +27,6 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = async ({
       payload.logger.info(`Revalidating old page at path: ${oldPath}`)
 
       revalidatePath(oldPath)
-      revalidateTag('pages-sitemap')
       revalidateTag(cacheTags.collection('pages'))
       if (previousDoc.slug) revalidateTag(cacheTags.docBySlug('pages', previousDoc.slug))
     }
@@ -44,7 +42,6 @@ export const revalidateDelete: CollectionAfterDeleteHook<Page> = async ({
     const { revalidatePath, revalidateTag } = await import('next/cache')
     const path = doc?.slug === 'home' ? '/' : `/${doc?.slug}`
     revalidatePath(path)
-    revalidateTag('pages-sitemap')
     revalidateTag(cacheTags.collection('pages'))
     if (doc?.slug) revalidateTag(cacheTags.docBySlug('pages', doc.slug))
   }

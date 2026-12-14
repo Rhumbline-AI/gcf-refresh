@@ -22,7 +22,7 @@ export const PostHero: React.FC<{
           {logoUrl && (
             <img
               src={logoUrl}
-              alt=""
+              alt={typeof publicationLogo === 'object' && publicationLogo?.alt ? publicationLogo.alt : ''}
               className="h-12 md:h-14 w-auto object-contain object-left mb-6"
             />
           )}

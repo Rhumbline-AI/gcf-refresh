@@ -34,7 +34,17 @@ const redirects = async () => {
     },
   ]
 
-  return [internetExplorerRedirect, ...vercelAppToCanonical]
+  // Case studies live at /work/*; /projects/* was a duplicate that got indexed.
+  // The template's /posts listing is superseded by the curated /pov page.
+  const canonicalPaths = [
+    { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
+    { source: '/posts', destination: '/pov', permanent: true },
+    { source: '/posts/page/:pageNumber', destination: '/pov', permanent: true },
+    { source: '/pages-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+    { source: '/posts-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+  ]
+
+  return [internetExplorerRedirect, ...vercelAppToCanonical, ...canonicalPaths]
 }
 
 export default redirects
