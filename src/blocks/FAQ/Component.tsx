@@ -75,12 +75,12 @@ export const FAQBlock: React.FC<FAQBlockProps> = ({ heading, items }) => {
     >
       {heading && (
         <div className="container">
-          <h2
+          <h1
             className="text-3xl md:text-5xl font-extralight text-[#343434] uppercase tracking-tight mb-6 md:mb-10"
             style={{ fontFamily: 'var(--font-inter)' }}
           >
             {heading}
-          </h2>
+          </h1>
         </div>
       )}
       <div>
