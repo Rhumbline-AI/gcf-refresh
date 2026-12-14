@@ -2,7 +2,7 @@ import type { FAQBlock, Media, Post, Project, TeamMember } from '@/payload-types
 
 import { getServerSideURL } from './getURL'
 import { richTextToPlainText, truncateText } from './richTextToPlainText'
-import { SITE_DESCRIPTION, SITE_SHORT_NAME } from './siteMetadata'
+import { SITE_DESCRIPTION, SITE_SHORT_NAME, getProjectTitle } from './siteMetadata'
 import type { SiteIndexEntry } from './getSiteIndex'
 
 type Thing = Record<string, unknown>
@@ -185,9 +185,7 @@ export function articleNode(post: Post, description: string): Thing {
 }
 
 export function caseStudyNode(project: Project, path: string, description: string): Thing {
-  const name = project.campaignTitle
-    ? `${project.campaignTitle} — ${project.clientName || project.title}`
-    : project.clientName || project.title
+  const name = getProjectTitle(project)
   const image = mediaUrl(project.meta?.image) || mediaUrl(project.thumbnail)
 
   return {
@@ -202,8 +200,8 @@ export function caseStudyNode(project: Project, path: string, description: strin
     genre: 'Case study',
     creator: { '@id': schemaIds.organization() },
     publisher: { '@id': schemaIds.organization() },
-    sourceOrganization: project.clientName
-      ? { '@type': 'Organization', name: project.clientName }
+    sourceOrganization: project.clientName?.trim()
+      ? { '@type': 'Organization', name: project.clientName.trim() }
       : undefined,
     dateModified: project.updatedAt,
   }

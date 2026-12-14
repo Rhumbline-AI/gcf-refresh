@@ -40,6 +40,17 @@ export function formatPageTitle(title?: string | null, fallback?: string | null)
   return title?.trim() || fallback?.trim() || SITE_DEFAULT_TITLE
 }
 
+/** "Dinner! — The Venetian Resort Las Vegas", falling back to the client or project title. */
+export function getProjectTitle(project: {
+  campaignTitle?: string | null
+  clientName?: string | null
+  title?: string | null
+}): string {
+  const campaign = project.campaignTitle?.trim()
+  const client = project.clientName?.trim() || project.title?.trim() || ''
+  return campaign ? `${campaign} — ${client}` : client
+}
+
 /** "Why We Killed the Account Manager" -> "Why We Killed the Account Manager | GCF" */
 export function withBrand(title?: string | null): string | null {
   const trimmed = title?.trim()

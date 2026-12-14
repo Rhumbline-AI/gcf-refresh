@@ -12,6 +12,7 @@ import {
   defaultTwitter,
   formatPageTitle,
   getPagePath,
+  getProjectTitle,
   withBrand,
 } from './siteMetadata'
 
@@ -114,9 +115,7 @@ export const generateProjectMeta = (args: {
 }): Metadata => {
   const { project, path } = args
 
-  const projectTitle = project?.campaignTitle
-    ? `${project.campaignTitle} — ${project.clientName || project.title}`
-    : project?.title
+  const projectTitle = project ? getProjectTitle(project) : null
 
   const title = formatPageTitle(project?.meta?.title, withBrand(projectTitle))
   const description =

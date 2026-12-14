@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import { cacheTags } from './cacheTags'
 import { richTextToPlainText, truncateText } from './richTextToPlainText'
+import { getProjectTitle } from './siteMetadata'
 
 export type SiteIndexEntry = {
   slug: string
@@ -134,9 +135,7 @@ export const getSiteIndex = unstable_cache(
         .map((p) => ({
           slug: p.slug,
           path: `/work/${p.slug}`,
-          title: p.campaignTitle
-            ? `${p.campaignTitle} — ${p.clientName || p.title}`
-            : p.clientName || p.title,
+          title: getProjectTitle(p),
           description:
             p.meta?.description?.trim() ||
             p.subtitle?.trim() ||

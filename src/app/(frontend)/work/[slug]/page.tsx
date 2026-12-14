@@ -8,6 +8,7 @@ import React, { cache } from 'react'
 import { CaseStudy } from '@/components/CaseStudy'
 import { generateProjectMeta } from '@/utilities/generateMeta'
 import { JsonLd } from '@/components/JsonLd'
+import { getProjectTitle } from '@/utilities/siteMetadata'
 import { breadcrumbNode, caseStudyNode, graph, webPageNode } from '@/utilities/structuredData'
 import PageClient from './page.client'
 import { unstable_cache } from 'next/cache'
@@ -47,9 +48,7 @@ export default async function WorkProjectPage({ params: paramsPromise }: Args) {
 
   const path = `/work/${decodedSlug}`
   const meta = generateProjectMeta({ project, path })
-  const name = project.campaignTitle
-    ? `${project.campaignTitle} — ${project.clientName || project.title}`
-    : project.clientName || project.title
+  const name = getProjectTitle(project)
   const description = typeof meta.description === 'string' ? meta.description : ''
 
   return (
