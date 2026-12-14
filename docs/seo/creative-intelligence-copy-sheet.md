@@ -22,7 +22,7 @@ The share image itself (`og-image.jpg`) is the logo only, so it needs no change.
 
 ### AI summary (llms.txt and Organization schema)
 
-> GCF (Greatest Common Factory) is an independent creative, strategy and production agency based in Austin, Texas. Instead of working as an agency of record, GCF embeds senior strategists, creatives, and producers directly with in-house teams. It combines brand strategy, creative, and AI-native production (GCF Afterburn.AI) to find the one thing that changes everything for a brand, then scale it across channels. Engagements typically start with Brand Therapy, a [GROWTH FUEL UP RENAME], or a Creative Sprint. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.
+> GCF (Greatest Common Factory) is an independent creative, strategy and production agency based in Austin, Texas. Instead of working as an agency of record, GCF embeds senior strategists, creatives, and producers directly with in-house teams. It combines brand strategy, creative, and AI-native production (GCF Afterburn.AI) to find the one thing that changes everything for a brand, then scale it across channels. Engagements typically start with Brand Therapy, an Intelligence Session, or a Creative Sprint. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.
 
 ---
 
@@ -101,11 +101,11 @@ Only two places show "Growth Fuel" to visitors today. Everything else is admin l
 
 | Where | Visible? | Current | Proposed |
 | --- | --- | --- | --- |
-| About › "Ways we embed with your teams" (2nd of 3 engagements) | **Yes** | GROWTH FUEL UPS | **Decision A** |
-| FAQ › "How do engagements typically start?" | **Yes** | Growth Fuel Up: A fast strategic workshop… | Same name as Decision A |
-| Case-study section heading (admin label + default) | No: the section is empty on all 22 projects | Growth Fuel | Execution |
-| Capabilities block default heading (new blocks only) | No: the live heading is "Built to move brands further" | Where Growth Fuel Ignites | Built to move brands further |
-| Methodology block defaults (new blocks only) | No | We engineer combustible ideas. / Combustible idea (n.)… | Inside Advantage / We sit with your teams… (matches live home page) |
+| About › "Ways we embed with your teams" (2nd of 3 engagements) | **Yes** | GROWTH FUEL UPS | INTELLIGENCE SESSIONS ✅ approved |
+| FAQ › "How do engagements typically start?" | **Yes** | Growth Fuel Up: A fast strategic workshop… | Intelligence Session: A fast strategic workshop… ✅ approved |
+| Case-study section heading (admin label + default) | No: the section is empty on all 22 projects | Growth Fuel | Execution ✅ approved |
+| Capabilities block default heading (new blocks only) | No: the live heading is "Built to move brands further" | Where Growth Fuel Ignites | Built to move brands further ✅ approved |
+| Methodology block defaults (new blocks only) | No | We engineer combustible ideas. / Combustible idea (n.)… | Inside Advantage / We sit with your teams… (matches live home page) ✅ approved |
 | POV listing summary for the Courtney CCO press release | Yes | She is repositioning the agency as a growth fuel company… | **Decision B** |
 
 The Courtney press articles themselves also say "growth fuel company". They are third-party press coverage, so we recommend leaving that body copy as published.
@@ -117,11 +117,7 @@ The Courtney press articles themselves also say "growth fuel company". They are 
 ## Decisions needed
 
 - [ ] **Approve the new default description** (section 1). It replaces the fuel-themed "combustible ideas" line, or send edits.
-- [ ] **Decision A: new name for "Growth Fuel Ups."** It sits beside Brand Therapy and Creative Sprints:
-  - [ ] Intelligence Sessions *(recommended: ties directly to the new positioning)*
-  - [ ] Clarity Sessions
-  - [ ] Alignment Labs
-  - [ ] Other: ________
+- [x] **Decision A: "Growth Fuel Ups" → "Intelligence Sessions"** (approved Dec 14; ships with the release)
 - [ ] **Decision B: Courtney press listing summary**
   - [ ] Keep as-is: it accurately quotes the press release *(recommended)*
   - [ ] Change to: "She is leading the agency's repositioning while building its AI tech stack."
