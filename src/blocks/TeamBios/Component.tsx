@@ -219,7 +219,7 @@ function TeamPhoto({
               WebkitMaskRepeat: 'no-repeat',
             }}
           >
-            <div data-motion="person" className="absolute inset-0">
+            <div className="absolute inset-0">
               <Media
                 resource={photo}
                 alt={photo.alt || member.name}
