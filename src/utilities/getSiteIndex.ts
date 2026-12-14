@@ -124,7 +124,7 @@ export const getSiteIndex = unstable_cache(
         .map((p) => ({
           slug: p.slug,
           path: `/posts/${p.slug}`,
-          title: p.title,
+          title: p.title.trim(),
           description:
             p.meta?.description?.trim() || truncateText(richTextToPlainText(p.content)) || null,
           updatedAt: p.updatedAt,

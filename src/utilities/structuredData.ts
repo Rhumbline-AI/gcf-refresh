@@ -168,7 +168,7 @@ export function articleNode(post: Post, description: string): Thing {
   return {
     '@type': 'Article',
     '@id': `${absolute(path)}#article`,
-    headline: post.title,
+    headline: post.title.trim(),
     description,
     url: absolute(path),
     mainEntityOfPage: { '@id': schemaIds.webpage(path) },

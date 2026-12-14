@@ -7,6 +7,13 @@ export const revalidate = 3600
 
 const CORE_PAGE_ORDER = ['home', 'about', 'work', 'pov', 'team', 'faq', 'contact']
 
+const PROFILE_LABELS: Record<keyof typeof SOCIAL_PROFILES, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  linkedin: 'LinkedIn',
+  bbb: 'Better Business Bureau',
+}
+
 const line = (siteUrl: string, entry: SiteIndexEntry, label = entry.title) =>
   `- [${label}](${siteUrl}${encodeURI(entry.path)})${entry.description ? `: ${entry.description}` : ''}`
 
@@ -39,7 +46,7 @@ export async function GET() {
       ? `## Work (case studies)\n\n${projects.map((p) => line(siteUrl, p)).join('\n')}`
       : null,
     `## Contact and profiles\n\n- [Contact](${siteUrl}/contact)\n${Object.entries(SOCIAL_PROFILES)
-      .map(([name, url]) => `- [${name === 'bbb' ? 'BBB' : name[0].toUpperCase() + name.slice(1)}](${url})`)
+      .map(([name, url]) => `- [${PROFILE_LABELS[name as keyof typeof SOCIAL_PROFILES]}](${url})`)
       .join('\n')}`,
   ]
 
