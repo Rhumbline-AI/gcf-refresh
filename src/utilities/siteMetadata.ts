@@ -4,18 +4,18 @@ export const SITE_NAME = 'GCF'
 export const SITE_SHORT_NAME = 'GCF'
 export const SITE_DEFAULT_TITLE = 'GCF | Creative, Strategy and Production Agency'
 export const SITE_DESCRIPTION =
-  'We engineer combustible ideas. GCF identifies energy sources, blind spots, and acceleration points to fuel undeniable brand growth.'
+  'GCF is a creative, strategy and production agency. Senior talent embeds with your teams to find the one thing that changes everything and scale it.'
 
 /** Plain-language overview for llms.txt: who GCF is, what it does, who it serves. */
 export const LLMS_SUMMARY =
-  'GCF (Greatest Common Factory) is an independent creative, strategy, and production agency based in Austin, Texas. Instead of the traditional agency-of-record model, GCF embeds senior talent directly with client teams through Brand Therapy, Creative Sprints, and leadership sessions. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.'
+  'GCF (Greatest Common Factory) is an independent creative, strategy and production agency based in Austin, Texas. Instead of working as an agency of record, GCF embeds senior strategists, creatives, and producers directly with in-house teams. It combines brand strategy, creative, and AI-native production (GCF Afterburn.AI) to find the one thing that changes everything for a brand, then scale it across channels. Engagements typically start with Brand Therapy, an Intelligence Session, or a Creative Sprint. Capabilities include branding and positioning, content at scale, broadcast and video production, omnichannel experience, and CRM, website, and digital. Clients have included Nike, Jordan, USAA, Academy Sports + Outdoors, Mars, The Venetian Resort Las Vegas, and Tecovas.'
 
 /** Default social share image — 1200×628, served from /public/og-image.jpg */
 export const SITE_OG_IMAGE = {
   url: '/og-image.jpg',
   width: 1200,
   height: 628,
-  alt: 'GCF — We engineer combustible ideas',
+  alt: 'Greatest Common Factory (GCF) logo',
 } as const
 
 export const defaultTwitter: NonNullable<Metadata['twitter']> = {

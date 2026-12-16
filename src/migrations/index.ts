@@ -9,6 +9,7 @@ import * as migration_20261211_160009_add_header_nav_dropdowns from './20261211_
 import * as migration_20261214_191020_add_projects_seo from './20261214_191020_add_projects_seo';
 import * as migration_20261214_193606_clean_slugs from './20261214_193606_clean_slugs';
 import * as migration_20261214_213041_retire_growth_fuel from './20261214_213041_retire_growth_fuel';
+import * as migration_20261216_165641_seo_meta_copy from './20261216_165641_seo_meta_copy';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261214_213041_retire_growth_fuel.up,
     down: migration_20261214_213041_retire_growth_fuel.down,
-    name: '20261214_213041_retire_growth_fuel'
+    name: '20261214_213041_retire_growth_fuel',
+  },
+  {
+    up: migration_20261216_165641_seo_meta_copy.up,
+    down: migration_20261216_165641_seo_meta_copy.down,
+    name: '20261216_165641_seo_meta_copy'
   },
 ];
