@@ -17,17 +17,21 @@ import {
   getSubmitterName,
 } from '@/utilities/contactFormEmail'
 
-import { Page, Post } from '@/payload-types'
+import { Page, Post, Project } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
+import { SITE_DEFAULT_TITLE, getPagePath, withBrand } from '@/utilities/siteMetadata'
 
-const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | GCF` : 'GCF | Creative, Strategy and Production Agency'
+const generateTitle: GenerateTitle<Post | Page | Project> = ({ doc }) => {
+  return withBrand(doc?.title) || SITE_DEFAULT_TITLE
 }
 
-const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
+const generateURL: GenerateURL<Post | Page | Project> = ({ collectionSlug, doc }) => {
   const url = getServerSideURL()
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (!doc?.slug) return url
+  if (collectionSlug === 'posts') return `${url}/posts/${doc.slug}`
+  if (collectionSlug === 'projects') return `${url}/work/${doc.slug}`
+  return `${url}${getPagePath(doc.slug)}`
 }
 
 export const plugins: Plugin[] = [

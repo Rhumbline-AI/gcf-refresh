@@ -168,7 +168,7 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project }) => {
               <div>
                 <Section heading={problemHeading?.trim() || 'Problem'} body={problem} />
                 <Section heading={sparkHeading?.trim() || 'Spark'} body={spark} />
-                <Section heading={growthFuelHeading?.trim() || 'Growth Fuel'} body={growthFuel} />
+                <Section heading={growthFuelHeading?.trim() || 'Execution'} body={growthFuel} />
               </div>
             </ScrollReveal>
 

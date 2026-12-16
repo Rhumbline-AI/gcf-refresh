@@ -10,7 +10,10 @@ import RichText from '@/components/RichText'
 import type { Post } from '@/payload-types'
 
 import { PostHero } from '@/heros/PostHero'
-import { generateMeta } from '@/utilities/generateMeta'
+import { generatePostMeta } from '@/utilities/generateMeta'
+import { JsonLd } from '@/components/JsonLd'
+import { richTextToPlainText, truncateText } from '@/utilities/richTextToPlainText'
+import { articleNode, breadcrumbNode, graph, webPageNode } from '@/utilities/structuredData'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { unstable_cache } from 'next/cache'
@@ -52,9 +55,22 @@ export default async function Post({ params: paramsPromise }: Args) {
 
   if (!post) return <PayloadRedirects url={url} />
 
+  const description =
+    post.meta?.description?.trim() || truncateText(richTextToPlainText(post.content))
+
   return (
     <article className="pb-64 md:pb-80" style={{ backgroundColor: '#ffffff' }}>
       <PageClient />
+      <JsonLd
+        data={graph(
+          webPageNode({ path: url, name: post.title, description, hasBreadcrumb: true }),
+          breadcrumbNode(url, [
+            { name: 'Point of View', path: '/pov' },
+            { name: post.title, path: url },
+          ]),
+          articleNode(post, description),
+        )}
+      />
       <PayloadRedirects disableNotFound url={url} />
       {draft && <LivePreviewListener />}
 
@@ -64,6 +80,7 @@ export default async function Post({ params: paramsPromise }: Args) {
         <RichText
           className="max-w-2xl [&>*:first-child]:mt-0 [&_p]:text-base [&_p]:md:text-[1.05rem] [&_p]:leading-[1.75] [&_p]:text-[#333] [&_p]:font-light [&_p]:mb-6 [&_h2]:text-2xl [&_h2]:font-light [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-xl [&_h3]:font-light [&_h3]:mt-8 [&_h3]:mb-3"
           data={post.content}
+          demoteH1
           enableGutter={false}
           enableProse={false}
         />
@@ -78,7 +95,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post })
+  return generatePostMeta({ post })
 }
 
 // Published posts read through the Next Data Cache; `revalidatePost` busts these

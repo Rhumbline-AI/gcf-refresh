@@ -4,6 +4,7 @@ import type { Media, Page, Post, Project, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { richTextToPlainText, truncateText } from './richTextToPlainText'
 import {
   SITE_DESCRIPTION,
   SITE_OG_IMAGE,
@@ -11,6 +12,8 @@ import {
   defaultTwitter,
   formatPageTitle,
   getPagePath,
+  getProjectTitle,
+  withBrand,
 } from './siteMetadata'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
@@ -34,14 +37,13 @@ const buildTwitter = (title: string, description: string, imageUrl: string): Met
   images: [imageUrl],
 })
 
-export const generateMeta = async (args: {
-  doc: Partial<Page> | Partial<Post> | null
-}): Promise<Metadata> => {
+export const generateMeta = async (args: { doc: Partial<Page> | null }): Promise<Metadata> => {
   const { doc } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
-  const description = doc?.meta?.description || SITE_DESCRIPTION
-  const title = formatPageTitle(doc?.meta?.title)
+  const description = doc?.meta?.description?.trim() || SITE_DESCRIPTION
+  const isHome = !doc?.slug || doc.slug === 'home'
+  const title = formatPageTitle(doc?.meta?.title, isHome ? null : withBrand(doc?.title))
   const path = getPagePath(doc?.slug)
 
   return {
@@ -67,20 +69,63 @@ export const generateMeta = async (args: {
   }
 }
 
+export const generatePostMeta = (args: { post: Partial<Post> | null }): Metadata => {
+  const { post } = args
+
+  const path = `/posts/${post?.slug ?? ''}`
+  const title = formatPageTitle(post?.meta?.title, withBrand(post?.title))
+  const description =
+    post?.meta?.description?.trim() ||
+    truncateText(richTextToPlainText(post?.content)) ||
+    SITE_DESCRIPTION
+  const ogImage = getImageURL(post?.meta?.image || post?.heroImage)
+  const authors = post?.populatedAuthors?.map((a) => a.name).filter((n): n is string => Boolean(n))
+
+  return {
+    description,
+    authors: authors?.length ? authors.map((name) => ({ name })) : undefined,
+    openGraph: mergeOpenGraph({
+      type: 'article',
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: SITE_OG_IMAGE.width,
+          height: SITE_OG_IMAGE.height,
+          alt: post?.title || SITE_OG_IMAGE.alt,
+        },
+      ],
+      title,
+      url: path,
+      publishedTime: post?.publishedAt || undefined,
+      modifiedTime: post?.updatedAt || undefined,
+      authors: authors?.length ? authors : undefined,
+    }),
+    twitter: buildTwitter(title, description, ogImage),
+    alternates: {
+      canonical: path,
+    },
+    title,
+  }
+}
+
 export const generateProjectMeta = (args: {
   project: Partial<Project> | null
   path: string
 }): Metadata => {
   const { project, path } = args
 
-  const projectTitle = project?.campaignTitle
-    ? `${project.campaignTitle} — ${project.clientName || project.title}`
-    : project?.title
+  const projectTitle = project ? getProjectTitle(project) : null
 
-  const title = projectTitle ? formatPageTitle(projectTitle) : formatPageTitle(null)
-  const description = project?.workBubbleHoverText?.trim() || SITE_DESCRIPTION
+  const title = formatPageTitle(project?.meta?.title, withBrand(projectTitle))
+  const description =
+    project?.meta?.description?.trim() ||
+    truncateText([project?.subtitle, project?.problem].filter(Boolean).join(' ')) ||
+    project?.workBubbleHoverText?.trim() ||
+    SITE_DESCRIPTION
   const ogImage = getImageURL(
-    project?.thumbnail && typeof project.thumbnail === 'object' ? project.thumbnail : null,
+    project?.meta?.image ||
+      (project?.thumbnail && typeof project.thumbnail === 'object' ? project.thumbnail : null),
   )
 
   return {
@@ -102,6 +147,6 @@ export const generateProjectMeta = (args: {
     alternates: {
       canonical: path,
     },
-    title: projectTitle || undefined,
+    title,
   }
 }

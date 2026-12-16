@@ -6,6 +6,13 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import {
+  MetaDescriptionField,
+  MetaImageField,
+  MetaTitleField,
+  OverviewField,
+  PreviewField,
+} from '@payloadcms/plugin-seo/fields'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
@@ -133,16 +140,16 @@ export const Projects: CollectionConfig = {
             {
               name: 'growthFuelHeading',
               type: 'text',
-              label: 'Growth Fuel Section Title',
-              defaultValue: 'Growth Fuel',
+              label: 'Execution Section Title',
+              defaultValue: 'Execution',
               admin: {
-                description: 'Heading shown above the growth fuel copy. Defaults to "Growth Fuel".',
+                description: 'Heading shown above the execution copy. Defaults to "Execution".',
               },
             },
             {
               name: 'growthFuel',
               type: 'textarea',
-              label: 'Growth Fuel',
+              label: 'Execution',
             },
             {
               name: 'results',
@@ -267,6 +274,29 @@ export const Projects: CollectionConfig = {
                 description: 'Additional content blocks below the case study sections',
               },
             },
+          ],
+        },
+        {
+          name: 'meta',
+          label: 'SEO',
+          fields: [
+            OverviewField({
+              titlePath: 'meta.title',
+              descriptionPath: 'meta.description',
+              imagePath: 'meta.image',
+            }),
+            MetaTitleField({
+              hasGenerateFn: true,
+            }),
+            MetaImageField({
+              relationTo: 'media',
+            }),
+            MetaDescriptionField({}),
+            PreviewField({
+              hasGenerateFn: true,
+              titlePath: 'meta.title',
+              descriptionPath: 'meta.description',
+            }),
           ],
         },
       ],

@@ -24,6 +24,8 @@ import { draftMode } from 'next/headers'
 
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
+import { JsonLd } from '@/components/JsonLd'
+import { graph, organizationNode, websiteNode } from '@/utilities/structuredData'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -54,6 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="/site.webmanifest" rel="manifest" />
       </head>
       <body>
+        <JsonLd data={graph(organizationNode(), websiteNode())} />
         <Providers>
           <AdminBar
             adminBarProps={{
@@ -104,8 +107,5 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  alternates: {
-    canonical: '/',
   },
 }

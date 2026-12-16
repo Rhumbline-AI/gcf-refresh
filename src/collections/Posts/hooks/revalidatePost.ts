@@ -17,7 +17,6 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = async ({
 
       revalidatePath(path)
       revalidatePath('/pov')
-      revalidateTag('posts-sitemap')
       revalidateTag(cacheTags.collection('posts'))
       revalidateTag(cacheTags.collection('pages'))
       if (doc.slug) revalidateTag(cacheTags.docBySlug('posts', doc.slug))
@@ -31,7 +30,6 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = async ({
 
       revalidatePath(oldPath)
       revalidatePath('/pov')
-      revalidateTag('posts-sitemap')
       revalidateTag(cacheTags.collection('posts'))
       revalidateTag(cacheTags.collection('pages'))
       if (previousDoc.slug) revalidateTag(cacheTags.docBySlug('posts', previousDoc.slug))
@@ -50,7 +48,6 @@ export const revalidateDelete: CollectionAfterDeleteHook<Post> = async ({
 
     revalidatePath(path)
     revalidatePath('/pov')
-    revalidateTag('posts-sitemap')
     revalidateTag(cacheTags.collection('posts'))
     revalidateTag(cacheTags.collection('pages'))
     if (doc?.slug) revalidateTag(cacheTags.docBySlug('posts', doc.slug))

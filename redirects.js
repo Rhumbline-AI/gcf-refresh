@@ -34,7 +34,16 @@ const redirects = async () => {
     },
   ]
 
-  return [internetExplorerRedirect, ...vercelAppToCanonical]
+  // The template's /posts listing is superseded by the curated /pov page.
+  // /projects/* -> /work/* lives in src/middleware.ts alongside the slug cleanup.
+  const canonicalPaths = [
+    { source: '/posts', destination: '/pov', permanent: true },
+    { source: '/posts/page/:pageNumber', destination: '/pov', permanent: true },
+    { source: '/pages-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+    { source: '/posts-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+  ]
+
+  return [internetExplorerRedirect, ...vercelAppToCanonical, ...canonicalPaths]
 }
 
 export default redirects

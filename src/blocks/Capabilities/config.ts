@@ -13,7 +13,7 @@ export const Capabilities: Block = {
       name: 'title',
       type: 'text',
       label: 'Section Title',
-      defaultValue: 'Where Growth Fuel Ignites',
+      defaultValue: 'Built to move brands further',
     },
     {
       name: 'items',

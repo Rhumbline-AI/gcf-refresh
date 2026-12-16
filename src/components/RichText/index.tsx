@@ -56,17 +56,30 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
   },
 })
 
+// For body copy under a page that already renders its own <h1>.
+const demotedH1Converters: JSXConvertersFunction<NodeTypes> = (args) => {
+  const converters = jsxConverters(args)
+  return {
+    ...converters,
+    heading: ({ node, nodesToJSX }) => {
+      const Tag = node.tag === 'h1' ? 'h2' : node.tag
+      return <Tag>{nodesToJSX({ nodes: node.children })}</Tag>
+    },
+  }
+}
+
 type Props = {
   data: DefaultTypedEditorState
   enableGutter?: boolean
   enableProse?: boolean
+  demoteH1?: boolean
 } & React.HTMLAttributes<HTMLDivElement>
 
 export default function RichText(props: Props) {
-  const { className, enableProse = true, enableGutter = true, ...rest } = props
+  const { className, enableProse = true, enableGutter = true, demoteH1 = false, ...rest } = props
   return (
     <ConvertRichText
-      converters={jsxConverters}
+      converters={demoteH1 ? demotedH1Converters : jsxConverters}
       className={cn(
         'payload-richtext',
         {
