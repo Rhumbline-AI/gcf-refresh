@@ -8,6 +8,7 @@ import type { TeamMember } from '@/payload-types'
 import { getCachedTeamMembersByIds } from '@/utilities/getCachedTeamMembersByIds'
 
 import { TeamPhotoMotion } from './PhotoMotion'
+import { PhotoSwap } from './PhotoSwap'
 import { TEAM_PHOTO_VARIANTS, type TeamPhotoVariant } from './variants'
 
 type TextReveal = Pick<
@@ -150,6 +151,18 @@ function TeamPhoto({
   priority: boolean
 }) {
   const photo = member.photo && typeof member.photo === 'object' ? member.photo : null
+  const childhood =
+    member.childhoodPhoto && typeof member.childhoodPhoto === 'object' ? member.childhoodPhoto : null
+  const headshot = photo && (
+    <Media
+      resource={photo}
+      alt={photo.alt || member.name}
+      fill
+      priority={priority}
+      size="(max-width: 768px) 90vw, 480px"
+      imgClassName="object-cover object-bottom"
+    />
+  )
   const initials = member.name
     .split(/\s+/)
     .map((part) => part[0])
@@ -219,16 +232,23 @@ function TeamPhoto({
               WebkitMaskRepeat: 'no-repeat',
             }}
           >
-            <div className="absolute inset-0">
-              <Media
-                resource={photo}
-                alt={photo.alt || member.name}
-                fill
-                priority={priority}
-                size="(max-width: 768px) 90vw, 480px"
-                imgClassName="object-cover object-bottom"
+            {childhood ? (
+              <PhotoSwap
+                label={`Show ${member.name} as a kid`}
+                photo={headshot}
+                childhood={
+                  <Media
+                    resource={childhood}
+                    alt={childhood.alt || `${member.name} as a kid`}
+                    fill
+                    size="(max-width: 768px) 90vw, 480px"
+                    imgClassName="object-cover object-bottom"
+                  />
+                }
               />
-            </div>
+            ) : (
+              <div className="absolute inset-0">{headshot}</div>
+            )}
           </div>
         )}
       </div>
