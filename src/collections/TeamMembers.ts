@@ -46,6 +46,16 @@ export const TeamMembers: CollectionConfig = {
       },
     },
     {
+      name: 'childhoodPhoto',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Childhood Photo',
+      admin: {
+        description:
+          'Optional. Fades in over the headshot on hover (tap on phones). Same specs as the headshot: square, at least 1200×1200, transparent PNG cutout.',
+      },
+    },
+    {
       name: 'bio',
       type: 'richText',
       label: 'Bio',

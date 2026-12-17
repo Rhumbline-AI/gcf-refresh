@@ -1048,6 +1048,10 @@ export interface TeamMember {
    * Square headshot, at least 1200×1200. Transparent PNG cutouts let the blue circle show behind the person.
    */
   photo?: (number | null) | Media;
+  /**
+   * Optional. Fades in over the headshot on hover (tap on phones). Same specs as the headshot: square, at least 1200×1200, transparent PNG cutout.
+   */
+  childhoodPhoto?: (number | null) | Media;
   bio?: {
     root: {
       type: string;
@@ -1865,6 +1869,7 @@ export interface TeamMembersSelect<T extends boolean = true> {
   name?: T;
   jobTitle?: T;
   photo?: T;
+  childhoodPhoto?: T;
   bio?: T;
   updatedAt?: T;
   createdAt?: T;
