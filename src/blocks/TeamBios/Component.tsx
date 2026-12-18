@@ -237,13 +237,16 @@ function TeamPhoto({
                 label={`Show ${member.name} as a kid`}
                 photo={headshot}
                 childhood={
-                  <Media
-                    resource={childhood}
-                    alt={childhood.alt || `${member.name} as a kid`}
-                    fill
-                    size="(max-width: 768px) 90vw, 480px"
-                    imgClassName="object-cover object-bottom"
-                  />
+                  // Full photo (background included), so it fills the circle only — no breakout.
+                  <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full overflow-hidden">
+                    <Media
+                      resource={childhood}
+                      alt={childhood.alt || `${member.name} as a kid`}
+                      fill
+                      size="(max-width: 768px) 90vw, 480px"
+                      imgClassName="object-cover object-center"
+                    />
+                  </div>
                 }
               />
             ) : (

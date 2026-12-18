@@ -52,7 +52,7 @@ export const TeamMembers: CollectionConfig = {
       label: 'Childhood Photo',
       admin: {
         description:
-          'Optional. Fades in over the headshot on hover (tap on phones). Same specs as the headshot: square, at least 1200×1200, transparent PNG cutout.',
+          'Optional. Fades in over the headshot on hover (tap on phones). Square photo, at least 1200×1200, with the face centered. Keep the background; it is shown inside the circle.',
       },
     },
     {
